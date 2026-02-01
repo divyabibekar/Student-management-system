@@ -1,0 +1,108 @@
+public class Student {
+    private int id;
+    private String name;
+    private int age;
+    private String course;
+
+    public Student(int id, String name, int age, String course) {
+        this.id = id;
+        this.name = name;
+        this.age = age;
+        this.course = course;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public String getCourse() {
+        return course;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    public void setCourse(String course) {
+        this.course = course;
+    }
+
+    @Override
+    public String toString() {
+        return "ID: " + id +
+               ", Name: " + name +
+               ", Age: " + age +
+               ", Course: " + course;
+    }
+}
+import java.util.*;
+
+public class StudentManagement {
+
+    private List<Student> studentList = new ArrayList<>();
+    private Map<Integer, Student> studentMap = new HashMap<>();
+
+    // Add Student
+    public void addStudent(Student student) {
+        studentList.add(student);
+        studentMap.put(student.getId(), student);
+        System.out.println("Student added successfully.");
+    }
+
+    // View All Students
+    public void viewStudents() {
+        if (studentList.isEmpty()) {
+            System.out.println("No students available.");
+            return;
+        }
+        for (Student s : studentList) {
+            System.out.println(s);
+        }
+    }
+
+    // Search Student by ID
+    public void searchStudent(int id) {
+        Student student = studentMap.get(id);
+        if (student != null) {
+            System.out.println(student);
+        } else {
+            System.out.println("Student not found.");
+        }
+    }
+
+    // Update Student
+    public void updateStudent(int id, String name, int age, String course) {
+        Student student = studentMap.get(id);
+        if (student != null) {
+            student.setName(name);
+            student.setAge(age);
+            student.setCourse(course);
+            System.out.println("Student updated successfully.");
+        } else {
+            System.out.println("Student not found.");
+        }
+    }
+
+    // Delete Student
+    public void deleteStudent(int id) {
+        Student student = studentMap.remove(id);
+        if (student != null) {
+            studentList.remove(student);
+            System.out.println("Student deleted successfully.");
+        } else {
+            System.out.println("Student not found.");
+        }
+    }
+}
